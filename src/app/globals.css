@@ -21,6 +21,8 @@ button { font: inherit; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--brand); color: #fff; font-size: 1rem; }
 .header-nav { margin-left: auto; color: #344054; font-size: .92rem; font-weight: 600; }
 .sync-pill { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; border-radius: 999px; padding: 8px 13px; font-size: .8rem; font-weight: 700; }
+.sync-pill { border: 0; cursor: pointer; }
+.sync-pill:disabled { cursor: wait; opacity: .75; }
 .sync-pill-synced { color: var(--brand); background: #EAF4ED; }
 .sync-pill-pending { color: #9A3D08; background: #FFF1E6; }
 .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }

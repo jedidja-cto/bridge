@@ -25,7 +25,8 @@
     "dexie-react-hooks": "1.1.7",
     "next": "15.5.29",
     "react": "19.1.1",
-    "react-dom": "19.1.1"
+    "react-dom": "19.1.1",
+    "zod": "4.1.12"
   },
   "devDependencies": {
     "@types/node": "22.19.1",
