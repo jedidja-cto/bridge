@@ -18,3 +18,9 @@ The application must derive these transaction-local PostgreSQL settings from a v
 School users are scoped to their school; regional officers can read only schools in their assigned region. Teacher/principal write permissions are limited to school-owned operational rows, with principal-only administration of school/user/sponsorship rows. Sponsor admins receive aggregate view access only; the raw learner table has no sponsor policy. Configure grants for the runtime database roles as part of deployment, granting the sponsor role `SELECT` on `sponsor_cohort_metrics_view` only, and never granting it raw learner access.
 
 The seed is deterministic and repeatable. It creates one pilot school, four terms, phase-correct reference subjects for Grades 1–12, and five learners in each transition grade (1, 4, 8, 10).
+
+## Priority 3 local client
+
+The Next.js App Router shell stores local entity caches and pending mutations in IndexedDB with Dexie. Mutations through `src/lib/db/mutationInterceptor.ts` update the cache and append an outbox envelope in a single transaction. The `/diagnostics` route queues a device-only sample and displays the live pending count. Use **Export emergency backup** there to download the local entities and outbox as JSON.
+
+Run the client with `npm install`, `npm run dev`, `npm run typecheck`, and `npm test`. Copy `.env.example` to `.env.local` only when connecting a client to Supabase; it contains placeholders for public URL and anon key only. The app shell does not implement a sync endpoint or background sync.
