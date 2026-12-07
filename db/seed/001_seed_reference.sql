@@ -1,7 +1,7 @@
 -- Idempotent Bridge pilot reference and roster data (local/dev use only).
 INSERT INTO schools(id,name,region) VALUES ('10000000-0000-4000-8000-000000000001','Bridge Pilot School','North') ON CONFLICT(id) DO UPDATE SET name=EXCLUDED.name,region=EXCLUDED.region;
 INSERT INTO sponsors(id,name) VALUES ('20000000-0000-4000-8000-000000000001','Bridge Pilot Sponsor') ON CONFLICT(id) DO NOTHING;
-INSERT INTO school_sponsorships(school_id,sponsor_id) VALUES ('10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001') ON CONFLICT(school_id,sponsor_id,starts_on) DO NOTHING;
+INSERT INTO school_sponsorships(school_id,sponsor_id,starts_on) VALUES ('10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001','2026-01-01') ON CONFLICT(school_id,sponsor_id,starts_on) DO NOTHING;
 INSERT INTO academic_terms(id,school_id,academic_year,term_number,starts_on,ends_on)
 SELECT ('30000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid,'10000000-0000-4000-8000-000000000001',2026,n,
        make_date(2026,1+(n-1)*3,1), (make_date(2026,1+(n-1)*3,1)+interval '2 months 27 days')::date FROM generate_series(1,4) n

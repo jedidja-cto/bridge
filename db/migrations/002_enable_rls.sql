@@ -28,6 +28,8 @@ DO $$ DECLARE t text; BEGIN
    ELSIF t='users' THEN
      EXECUTE 'CREATE POLICY users_read ON users FOR SELECT USING ((school_id IS NOT NULL AND bridge_can_read_school(school_id)) OR (role=''sponsor_admin'' AND sponsor_id::text=bridge_setting(''bridge.sponsor_id'') AND bridge_setting(''bridge.role'')=''sponsor_admin''))';
      EXECUTE 'CREATE POLICY users_write ON users FOR ALL USING (school_id IS NOT NULL AND bridge_is_school_member(school_id) AND bridge_setting(''bridge.role'')=''principal'') WITH CHECK (school_id IS NOT NULL AND bridge_is_school_member(school_id) AND bridge_setting(''bridge.role'')=''principal'')';
+   ELSIF t='subjects' THEN
+     EXECUTE 'CREATE POLICY reference_subjects_read ON subjects FOR SELECT USING (bridge_setting(''bridge.role'') IN (''teacher'',''principal'',''regional_officer''))';
    ELSE
      EXECUTE format('CREATE POLICY scoped_read ON %I FOR SELECT USING (bridge_can_read_school(school_id))',t);
      EXECUTE format('CREATE POLICY scoped_write ON %I FOR ALL USING (bridge_is_school_member(school_id) AND bridge_setting(''bridge.role'') IN (''teacher'',''principal'')) WITH CHECK (bridge_is_school_member(school_id) AND bridge_setting(''bridge.role'') IN (''teacher'',''principal''))',t);
@@ -59,3 +61,4 @@ SELECT school_id,school_name,academic_year,grade_level,learner_count,
 FROM cohort WHERE learner_count >= 5;
 REVOKE ALL ON learners FROM PUBLIC;
 REVOKE ALL ON sponsor_cohort_metrics_view FROM PUBLIC;
+GRANT SELECT ON sponsor_cohort_metrics_view TO authenticated;
