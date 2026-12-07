@@ -1,11 +1,11 @@
 -- Priority 2: derive authorization only from the verified Supabase JWT.
 -- The custom access token hook below sources these claims from public.users.
-CREATE OR REPLACE FUNCTION bridge_setting(setting_name text)
+CREATE OR REPLACE FUNCTION bridge_setting(name text)
 RETURNS text
 LANGUAGE sql
 STABLE
 AS $$
-  SELECT CASE setting_name
+  SELECT CASE name
     WHEN 'bridge.user_id' THEN auth.jwt() ->> 'user_id'
     WHEN 'bridge.school_id' THEN auth.jwt() ->> 'school_id'
     WHEN 'bridge.role' THEN auth.jwt() ->> 'role'
