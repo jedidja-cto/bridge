@@ -1,0 +1,43 @@
+{
+  "name": "bridge",
+  "version": "1.0.0",
+  "description": "Bridge offline-first school workspace",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jedidja-cto/bridge.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jedidja-cto/bridge/issues"
+  },
+  "homepage": "https://github.com/jedidja-cto/bridge#readme",
+  "dependencies": {
+    "dexie": "4.2.1",
+    "dexie-react-hooks": "1.1.7",
+    "next": "15.5.29",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "fake-indexeddb": "6.2.4",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "overrides": {
+    "postcss": "8.5.34"
+  }
+}
