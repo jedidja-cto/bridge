@@ -41,7 +41,7 @@ export function AppHeader() {
   const pending = (pendingCount ?? 0) > 0;
   return <header className="app-header">
     <Link href="/" className="brand" aria-label="Bridge home"><span className="brand-mark">B</span><span>Bridge</span></Link>
-    <nav className="header-nav" aria-label="Main navigation"><Link href="/diagnostics">Local check</Link></nav>
+    <nav className="header-nav" aria-label="Main navigation"><Link href="/attendance">Attendance</Link><Link href="/diagnostics">Local check</Link></nav>
     <button className={`sync-pill ${pending ? "sync-pill-pending" : "sync-pill-synced"}`} aria-live="polite" onClick={() => { setSyncing(true); void syncNow().catch(() => undefined).finally(() => setSyncing(false)); }} disabled={syncing}>
       <span className="sync-dot" />{syncing ? "Syncing…" : notice || (!ready ? "Checking local queue…" : pending ? `${pendingCount} Offline Pending · Sync Now` : "Synced · Sync Now")}
     </button>

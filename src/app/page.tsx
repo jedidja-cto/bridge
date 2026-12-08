@@ -6,6 +6,7 @@ export default function HomePage() {
       <span className="eyebrow">School workspace</span>
       <h1>Your school day, ready offline.</h1>
       <p>Bridge keeps local changes on this device and queues them for a future sync service.</p>
+      <Link className="primary-link" href="/attendance">Open daily attendance register <span aria-hidden="true">→</span></Link>
       <Link className="primary-link" href="/diagnostics">Open local storage check <span aria-hidden="true">→</span></Link>
     </section>
   </main>;

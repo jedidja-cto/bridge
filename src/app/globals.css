@@ -19,7 +19,7 @@ button { font: inherit; }
 .app-header { min-height: 76px; padding: 0 clamp(20px, 5vw, 72px); display: flex; align-items: center; gap: 34px; border-bottom: 1px solid var(--border); background: #fff; }
 .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--brand); font-weight: 800; font-size: 1.2rem; letter-spacing: -.04em; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--brand); color: #fff; font-size: 1rem; }
-.header-nav { margin-left: auto; color: #344054; font-size: .92rem; font-weight: 600; }
+.header-nav { margin-left: auto; display: flex; gap: 20px; color: #344054; font-size: .92rem; font-weight: 600; }
 .sync-pill { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; border-radius: 999px; padding: 8px 13px; font-size: .8rem; font-weight: 700; }
 .sync-pill { border: 0; cursor: pointer; }
 .sync-pill:disabled { cursor: wait; opacity: .75; }
@@ -51,3 +51,50 @@ h1 { margin: 14px 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.055e
 .button-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
 .feedback { min-height: 1.5em; margin-bottom: 0; font-size: .88rem; }
 @media (max-width: 540px) { .app-header { min-height: 68px; gap: 12px; padding: 0 16px; } .brand { font-size: 1rem; } .header-nav { display: none; } .sync-pill { margin-left: auto; padding: 7px 9px; font-size: .72rem; } .diagnostic-card { padding: 22px; } }
+
+.attendance-shell { width: min(100% - 32px, 960px); margin: 0 auto; padding: 30px 0 56px; }
+.attendance-heading { margin-bottom: 22px; }
+.attendance-heading h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 8px; }
+.attendance-heading p { margin: 0; color: var(--muted); line-height: 1.5; }
+.attendance-controls { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+.attendance-controls label, .note-label { display: grid; gap: 6px; color: #344054; font-size: .82rem; font-weight: 700; }
+.attendance-controls select, .attendance-controls input, .note-label input { min-height: 48px; min-width: 170px; padding: 0 12px; border: 1px solid #98A2B3; border-radius: 10px; color: var(--text); background: #fff; font: inherit; font-size: 1rem; }
+.transition-badge { align-self: center; border-radius: 999px; background: #EAF4ED; color: var(--brand); padding: 8px 12px; font-size: .82rem; font-weight: 800; }
+.mark-all-button { min-height: 48px; margin-left: auto; padding: 0 18px; }
+.attendance-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.summary-tile { display: flex; flex-direction: column; gap: 5px; padding: 12px 10px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.summary-tile span { color: #475467; font-size: .72rem; line-height: 1.2; }
+.summary-tile strong { color: var(--text); font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.learner-list { display: grid; gap: 10px; }
+.learner-card { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.learner-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.learner-heading h2 { margin: 0 0 3px; font-size: 1rem; letter-spacing: -.01em; }
+.learner-heading div > span { color: var(--muted); font-size: .83rem; }
+.learner-state { flex: none; color: var(--brand); font-size: .78rem; font-weight: 800; }
+.learner-state-unmarked { color: #667085; }
+.status-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.status-choice { min-height: 48px; border: 1px solid #98A2B3; border-radius: 10px; color: #344054; background: #fff; font-size: .78rem; font-weight: 750; cursor: pointer; }
+.status-choice:focus-visible, .attendance-controls :focus-visible, .note-label input:focus-visible { outline: 3px solid #94C9A6; outline-offset: 2px; }
+.status-choice.is-selected.status-present { background: var(--brand); border-color: var(--brand); color: #fff; }
+.status-choice.is-selected.status-excused, .status-choice.is-selected.status-unexcused, .status-choice.is-selected.status-late { background: var(--alert); border-color: var(--alert); color: #fff; }
+.note-label { margin-top: 10px; }
+.note-label input { width: 100%; min-width: 0; }
+.attendance-empty { margin-top: 16px; padding: 24px; border: 1px dashed #98A2B3; border-radius: 16px; background: #F9FAFB; }
+.attendance-empty h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.attendance-empty p { color: var(--muted); line-height: 1.5; }
+.attendance-empty button { min-height: 48px; }
+.attendance-feedback { min-height: 1.5em; color: var(--brand); font-size: .88rem; }
+@media (max-width: 540px) {
+  .attendance-shell { width: min(100% - 24px, 960px); padding-top: 22px; }
+  .attendance-controls { align-items: stretch; padding: 12px; }
+  .attendance-controls label { flex: 1 1 calc(50% - 6px); min-width: 120px; }
+  .attendance-controls select, .attendance-controls input { min-width: 0; width: 100%; }
+  .transition-badge { align-self: center; }
+  .mark-all-button { width: 100%; margin-left: 0; }
+  .attendance-summary { gap: 5px; }
+  .summary-tile { padding: 9px 6px; }
+  .summary-tile span { font-size: .65rem; }
+  .summary-tile strong { font-size: 1.2rem; }
+  .status-options { gap: 5px; }
+  .status-choice { padding: 3px; font-size: .7rem; }
+}
