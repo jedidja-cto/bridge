@@ -98,3 +98,51 @@ h1 { margin: 14px 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.055e
   .status-options { gap: 5px; }
   .status-choice { padding: 3px; font-size: .7rem; }
 }
+
+/* Priority 6 CASS and term report screens */
+.cass-shell { width: min(100% - 28px, 1040px); margin: 0 auto; padding: 26px 0 56px; }
+.cass-heading { margin-bottom: 18px; }
+.cass-heading h1 { margin: 10px 0 6px; font-size: clamp(1.9rem, 5vw, 2.65rem); }
+.cass-heading p { margin: 0; color: var(--muted); line-height: 1.5; }
+.cass-controls { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; padding: 13px; border: 1px solid var(--border); border-radius: 15px; background: #fff; }
+.cass-controls label, .cass-create label, .cass-mark { display: grid; gap: 6px; color: #344054; font-size: .8rem; font-weight: 750; }
+.cass-controls select, .cass-create input, .cass-create select, .cass-mark input { min-width: 0; min-height: 46px; width: 100%; padding: 0 10px; border: 1px solid #98A2B3; border-radius: 9px; background: #fff; color: var(--text); font: inherit; font-size: .95rem; }
+.cass-create { margin: 12px 0; padding: 15px; border: 1px solid var(--border); border-radius: 15px; background: #F9FAFB; }
+.cass-create h2 { margin: 0 0 12px; font-size: 1.04rem; }
+.cass-create-grid { display: grid; grid-template-columns: 1.5fr 1.3fr .8fr auto; align-items: end; gap: 10px; }
+.cass-create-grid .button-primary { min-height: 46px; white-space: nowrap; }
+.cass-list { display: grid; gap: 9px; margin-top: 18px; }
+.cass-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 2px; }
+.cass-list-heading h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.cass-list-heading p { margin: 0; color: var(--muted); font-size: .85rem; }
+.cass-learner { display: grid; grid-template-columns: minmax(120px,1fr) minmax(110px,170px) 110px; gap: 12px; align-items: center; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.cass-learner-name { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.cass-learner-name span { color: var(--muted); font-size: .78rem; }
+.cass-mark input { min-height: 44px; }
+.cass-result { display: grid; justify-items: end; color: var(--brand); font-weight: 850; }
+.cass-result small { color: var(--alert); font-size: .7rem; text-align: right; }
+.cass-result.cass-alert { color: var(--alert); }
+.competency-options { grid-column: span 2; display: flex; gap: 8px; }
+.competency-options button { min-height: 46px; flex: 1; }
+.competency-options .is-competent { color: #fff; background: var(--brand); border-color: var(--brand); }
+.competency-options .is-not-competent { color: #fff; background: var(--alert); border-color: var(--alert); }
+.cass-empty { margin-top: 16px; padding: 20px; border: 1px dashed #98A2B3; border-radius: 14px; background: #F9FAFB; }
+.cass-empty h2 { margin-top: 0; }
+.cass-empty p { color: var(--muted); line-height: 1.5; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 13px 0; }
+.report-list { display: grid; gap: 13px; }
+.report-card { padding: 19px; border: 1px solid var(--border); border-radius: 14px; background: white; break-inside: avoid; }
+.report-card header { display: flex; justify-content: space-between; gap: 12px; align-items: start; padding-bottom: 13px; border-bottom: 2px solid var(--brand); }
+.report-card h2 { margin: 8px 0 3px; font-size: 1.35rem; }
+.report-card header div > span:last-child { color: var(--muted); font-size: .82rem; }
+.report-school { color: var(--brand); font-size: .76rem; font-weight: 750; }
+.readiness { flex: none; padding: 7px 9px; border-radius: 999px; background: #EAF4ED; color: var(--brand); font-size: .75rem; }
+.readiness-borderline-review, .readiness-at-risk { background: #FFF1E6; color: #9A3D08; }
+.report-card dl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; margin: 0; padding-top: 12px; }
+.report-card dl div { display: grid; gap: 5px; }
+.report-card dt { color: var(--muted); font-size: .73rem; }
+.report-card dd { margin: 0; font-weight: 800; font-size: 1.05rem; }
+.cass-shell select:focus-visible, .cass-shell input:focus-visible, .cass-shell button:focus-visible { outline: 3px solid #94C9A6; outline-offset: 2px; }
+@media(max-width:700px){.cass-controls{grid-template-columns:repeat(2,minmax(0,1fr));}.cass-create-grid{grid-template-columns:1fr 1fr;}.cass-create-grid .button-primary{grid-column:span 2;}.cass-list-heading{align-items:flex-start;flex-direction:column}.cass-learner{grid-template-columns:minmax(0,1fr) 105px;gap:8px}.cass-mark{grid-column:1}.cass-result{grid-column:2;grid-row:2}.competency-options{grid-column:1/-1}.report-card{padding:14px}.report-card dl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}
+@media(max-width:430px){.cass-shell{width:min(100% - 20px,1040px);padding-top:20px}.cass-controls{padding:10px;gap:8px}.cass-controls select{font-size:.82rem}.cass-create-grid{grid-template-columns:1fr}.cass-create-grid .button-primary{grid-column:auto}.cass-learner{padding:10px}.report-card header{flex-direction:column}.report-card dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print { @page{size:auto;margin:16mm} body{font-family:"Times New Roman",Times,serif;color:#111;background:#fff}.app-header,.cass-heading,.cass-controls,.report-actions,.attendance-feedback{display:none!important}.cass-shell{width:100%;padding:0;margin:0}.report-list{display:block}.report-card{font-family:"Times New Roman",Times,serif;border:1px solid #777;border-radius:0;margin:0 0 10mm;padding:10mm;box-shadow:none;break-after:page}.report-card:last-child{break-after:auto}.report-card header{border-color:#111}.report-card h2{font-size:20pt}.report-card dt{color:#333}.readiness{border:1px solid #777;background:#fff!important;color:#111!important}}
