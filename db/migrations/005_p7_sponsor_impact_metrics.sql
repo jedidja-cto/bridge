@@ -1,16 +1,3 @@
--- Read the signed claims when an application transaction has not set an override.
--- Existing explicit bridge.* settings remain authoritative for RPC transactions.
-CREATE OR REPLACE FUNCTION public.bridge_setting(name text) RETURNS text
-LANGUAGE sql STABLE AS $$
-  SELECT COALESCE(NULLIF(current_setting(name,true),''),CASE name
-    WHEN 'bridge.user_id' THEN auth.jwt()->>'user_id'
-    WHEN 'bridge.school_id' THEN auth.jwt()->>'school_id'
-    WHEN 'bridge.role' THEN auth.jwt()->>'role'
-    WHEN 'bridge.region' THEN auth.jwt()->>'region'
-    WHEN 'bridge.sponsor_id' THEN auth.jwt()->>'sponsor_id'
-    ELSE NULL END)
-$$;
-
 -- Priority 7: privacy-safe sponsored cohort aggregates, with no learner identifiers.
 CREATE OR REPLACE VIEW public.sponsor_cohort_metrics_view AS
 WITH sponsored AS (
